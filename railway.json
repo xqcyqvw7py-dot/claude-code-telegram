@@ -42,8 +42,12 @@
       "value": "false"
     },
     "VOICE_PROVIDER": {
-      "description": "Voice provider (mistral|openai|local)",
+      "description": "Voice provider (mistral|openai)",
       "value": "mistral"
+    },
+    "MISTRAL_API_KEY": {
+      "description": "Mistral API Key for voice transcription",
+      "value": ""
     },
     "VERBOSE_LEVEL": {
       "description": "Output verbosity (0-2)",

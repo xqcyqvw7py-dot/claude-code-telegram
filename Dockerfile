@@ -14,12 +14,15 @@ RUN pip install poetry
 # Copy pyproject.toml and poetry.lock
 COPY pyproject.toml poetry.lock* ./
 
-# Install Python dependencies
+# Install Python dependencies (with voice extras for Mistral/OpenAI support)
 RUN poetry config virtualenvs.create false && \
-    poetry install --no-interaction --no-ansi
+    poetry install --no-interaction --no-ansi --extras voice
 
 # Copy application code
 COPY . .
+
+# Create data directory for SQLite
+RUN mkdir -p /app/data
 
 # Run the bot
 CMD ["poetry", "run", "python", "-m", "src.main"]
