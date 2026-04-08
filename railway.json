@@ -1,0 +1,65 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "dockerfile"
+  },
+  "deploy": {
+    "numReplicas": 1,
+    "startCommand": "poetry run python -m src.main",
+    "restartPolicyMaxRetries": 5
+  },
+  "variables": {
+    "TELEGRAM_BOT_TOKEN": {
+      "description": "Telegram Bot API Token",
+      "value": ""
+    },
+    "TELEGRAM_BOT_USERNAME": {
+      "description": "Telegram Bot Username (without @)",
+      "value": "ClaudePatron_bot"
+    },
+    "APPROVED_DIRECTORY": {
+      "description": "Approved directory for bot access",
+      "value": "/app"
+    },
+    "ALLOWED_USERS": {
+      "description": "Comma-separated list of allowed Telegram user IDs",
+      "value": ""
+    },
+    "ANTHROPIC_API_KEY": {
+      "description": "Anthropic API Key",
+      "value": ""
+    },
+    "AGENTIC_MODE": {
+      "description": "Enable agentic mode",
+      "value": "true"
+    },
+    "DISABLE_SECURITY_PATTERNS": {
+      "description": "Disable security pattern checks (trusted environments only)",
+      "value": "false"
+    },
+    "DISABLE_TOOL_VALIDATION": {
+      "description": "Disable tool validation (trusted environments only)",
+      "value": "false"
+    },
+    "VOICE_PROVIDER": {
+      "description": "Voice provider (mistral|openai|local)",
+      "value": "mistral"
+    },
+    "VERBOSE_LEVEL": {
+      "description": "Output verbosity (0-2)",
+      "value": "1"
+    },
+    "ENABLE_VOICE_MESSAGES": {
+      "description": "Enable voice message support",
+      "value": "true"
+    },
+    "ENABLE_API_SERVER": {
+      "description": "Enable FastAPI server for webhooks",
+      "value": "false"
+    },
+    "API_SERVER_PORT": {
+      "description": "API server port",
+      "value": "8080"
+    }
+  }
+}
